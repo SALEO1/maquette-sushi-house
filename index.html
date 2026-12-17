@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Sushi House Berrechid, le menu (démo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#d3131f;--encre:#1d1a22;--riz:#fff;--gris:#6a6571;--trait:#e6e2e8}
+*{box-sizing:border-box;margin:0}
+body{font:500 16px/1.45 "Zen Kaku Gothic New",sans-serif;color:var(--encre);background:var(--riz);padding-bottom:104px}
+.page{max-width:520px;margin:auto}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}:focus-visible{outline:3px solid #1b5fd0;outline-offset:2px}
+.demo{background:var(--encre);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+header{background:var(--rouge);color:#fff;display:flex;align-items:center;gap:14px;padding:16px 18px}
+header img{width:76px;height:76px;border-radius:50%}
+h1,h2,.prix{font-family:"Dela Gothic One",sans-serif;font-weight:400}
+h1{font-size:25px;line-height:1.1}header p{margin-top:5px;font-size:15px}
+article{border-bottom:1px solid var(--trait);padding-bottom:18px}
+article>img{display:block;width:100%;aspect-ratio:2.2;object-fit:cover}
+.tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 18px 0}
+h2{font-size:22px;line-height:1.2}.prix{font-size:22px;color:var(--rouge);white-space:nowrap}
+.bas{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 18px 0}
+.pieces{display:grid;grid-template-columns:repeat(var(--n),12px);gap:3px}
+.pieces i{width:12px;height:12px;border-radius:50%;border:3px solid var(--encre);background:var(--c)}
+.nb{font-size:15px;color:var(--gris);margin-bottom:5px}
+.plus{background:var(--encre);color:#fff;border:0;border-radius:8px;min-height:46px;padding:0 20px;font-weight:700}
+.compte{display:flex;align-items:center;border:2px solid var(--encre);border-radius:8px}
+.compte button{width:44px;height:42px;border:0;background:none;font-size:23px;font-weight:700}
+.compte b{min-width:24px;text-align:center;font-size:18px}
+fieldset{border:0;padding:20px 18px 6px}legend{font-weight:700;font-size:17px;padding:0 0 10px;float:left;width:100%}
+.choix{display:flex;gap:8px;clear:both}.choix label{flex:1}.choix input{position:absolute;opacity:0}
+.choix span{display:grid;place-items:center;min-height:46px;border:2px solid var(--trait);border-radius:8px;font-weight:700;font-size:15px}
+.choix input:checked+span{border-color:var(--rouge);color:var(--rouge)}.choix input:focus-visible+span{outline:3px solid #1b5fd0}
+footer{padding:16px 18px;color:var(--gris);font-size:15px}footer a{white-space:nowrap;color:var(--encre);font-weight:700}
+.barre{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--trait);padding:12px 18px max(12px,env(safe-area-inset-bottom))}
+.barre a{max-width:484px;margin:auto;min-height:56px;border-radius:10px;background:#0b7a3e;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;text-decoration:none}
+.barre a[aria-disabled=true]{background:#eeebf0;color:var(--gris);justify-content:center}
+</style></head><body>
+<div class="demo">Exemple préparé par NewGen. Prix à confirmer.</div>
+<main class="page">
+<header><img src="img/logo.jpg" alt="Logo Sushi House"><div><h1>Sushi House Berrechid</h1><p>Choisissez vos boîtes, commandez sur WhatsApp.</p></div></header>
+<div id="liste"></div>
+<fieldset><legend>Votre commande</legend><div class="choix">
+<label><input type="radio" name="m" value="Livraison" checked><span>Livraison</span></label>
+<label><input type="radio" name="m" value="À emporter"><span>À emporter</span></label>
+<label><input type="radio" name="m" value="Sur place"><span>Sur place</span></label></div></fieldset>
+<footer>Restaurant Mamito, Hay Yassmina, à côté de Kissariat Zaj, en face de Tijari Wafabank. <a href="tel:+212669262056">06 69 26 20 56</a></footer>
+</main>
+<div class="barre"><a id="cmd" target="_blank" rel="noopener"></a></div>
+<script>
+// Pour changer un prix : modifier le nombre ici.
+const MENU=[
+ {nom:'Crunchy Gambas',pieces:22,prix:99,img:'gambas',c:['#e0a04a']},
+ {nom:'C16',pieces:16,prix:89,img:'c16',c:['#f0401c','#fff','#2c8a35','#ff8a1c']},
+ {nom:'House 16',pieces:16,prix:95,img:'house',c:['#ff9a52','#a9cf4c','#e8301c','#ffb27a']}];
+const TEL='212669262056',q=MENU.map(()=>0),$=s=>document.querySelector(s);
+$('#liste').innerHTML=MENU.map((p,i)=>`<article><img src="img/${p.img}.jpg" alt="${p.nom}, ${p.pieces} pièces">
+<div class="tete"><h2>${p.nom}</h2><span class="prix">${p.prix} DH</span></div>
+<div class="bas"><div><p class="nb">${p.pieces} pièces</p><div class="pieces" style="--n:${p.pieces/2}" aria-hidden="true">${Array.from({length:p.pieces},(_,k)=>`<i style="--c:${p.c[Math.floor(k*p.c.length/p.pieces)]}"></i>`).join('')}</div></div><div id="b${i}"></div></div></article>`).join('');
+function maj(i,d){q[i]=Math.max(0,q[i]+d);dessine();const f=$(`#b${i} button:last-child`);f&&f.focus({preventScroll:true})}
+function dessine(){
+ MENU.forEach((p,i)=>$('#b'+i).innerHTML=q[i]?`<div class="compte"><button onclick="maj(${i},-1)" aria-label="Retirer ${p.nom}">−</button><b aria-live="polite">${q[i]}</b><button onclick="maj(${i},1)" aria-label="Ajouter ${p.nom}">+</button></div>`:`<button class="plus" onclick="maj(${i},1)" aria-label="Ajouter ${p.nom}">Ajouter</button>`);
+ const t=q.reduce((s,n,i)=>s+n*MENU[i].prix,0),a=$('#cmd');
+ if(!t){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent='Ajoutez une boîte pour commander';return}
+ const m=document.querySelector('[name=m]:checked').value;
+ const txt=['Bonjour Sushi House, je voudrais commander :',...MENU.flatMap((p,i)=>q[i]?[`${q[i]} x ${p.nom} (${p.pieces} pièces) : ${q[i]*p.prix} DH`]:[]),`Total : ${t} DH`,m+(m==='Livraison'?'. Mon adresse : ':'')].join('\n');
+ a.removeAttribute('aria-disabled');a.href=`https://wa.me/${TEL}?text=${encodeURIComponent(txt)}`;a.innerHTML=`<span>Commander sur WhatsApp</span><span>${t} DH</span>`}
+document.querySelectorAll('[name=m]').forEach(r=>r.onchange=dessine);dessine();
+</script></body></html>
